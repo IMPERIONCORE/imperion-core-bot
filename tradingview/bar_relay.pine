@@ -1,0 +1,10 @@
+//@version=6
+indicator("IMPERION bar relay", overlay = true)
+// Sends one JSON message per closed bar to /webhook/bar. Add it to each CFD / FX / metals chart
+// (XAUUSD, US100, EURUSD, GBPUSD, USDJPY) on the timeframe you trade, then create an alert:
+// Condition "IMPERION bar relay" -> "Any alert() function call", webhook URL with ?token=...
+if barstate.isconfirmed
+    alert('{"sym":"' + syminfo.ticker + '","tf":"' + timeframe.period + '","t":' + str.tostring(time) +
+          ',"o":' + str.tostring(open) + ',"h":' + str.tostring(high) + ',"l":' + str.tostring(low) +
+          ',"c":' + str.tostring(close) + ',"v":' + str.tostring(nz(volume)) + '}', alert.freq_once_per_bar_close)
+plot(close, display = display.none)
